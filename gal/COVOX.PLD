@@ -1,0 +1,44 @@
+Name     Covox ;
+PartNo   00 ;
+Date     05.11.2020 ;
+Revision 01 ;
+Designer Engineer ;
+Company  Retroianer ;
+Assembly None ;
+Location  ;
+Device   g22v10;
+
+
+/* *************** INPUT PINS *********************/
+PIN 1	=      A1;
+PIN 2	=      A2;
+PIN 3  =	A3;
+PIN 4  = 	A4;
+PIN 5  =	A5;
+PIN 6  =	A6;
+PIN 7  =	A7;
+PIN 8  = 	A8;
+PIN 9 =	A9;
+PIN 10 = S3;
+PIN 11 = S2;
+PIN 13 = S1;
+/* *************** OUTPUT PINS *********************/
+
+PIN 23 = CE1;
+PIN 22 = CE2;
+PIN 21 = CE3;	
+PIN 20 = CE4;
+
+!CE3 =	(S1 & S2  & A2  & A3 & !A4 & A5  & A6 & A7  & A8  & !A9) # 
+	(S1 & !S2 & A2  & A3 & A4  & !A5 & A6 & A7  & A8  & A9) # 
+	(!S1 & S2 & A2 & !A3 & !A4 & A5  & A6 & A7 & A8 & !A9 );
+
+!CE4 =	(S1 & S2  & A2  & A3 & !A4 & A5  & A6 & A7  & A8  & !A9) # 
+	(S1 & !S2 & A2  & A3 & A4  & !A5 & A6 & A7  & A8  & A9) # 
+	(!S1 & S2 & A2 & !A3 & !A4 & A5  & A6 & A7 & A8 & !A9 );
+
+/* 
+378   11011110
+3BC   11101111
+278   10011110
+*/
